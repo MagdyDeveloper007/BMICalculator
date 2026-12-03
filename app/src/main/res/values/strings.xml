@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">BMI Calculator</string>
+    <string name="bmi_calculator">BMI Calculator</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="e_g_70">e.g. 70</string>
+    <string name="height_cm">Height (cm)</string>
+    <string name="e_g_175">e.g. 175</string>
+    <string name="calculate_bmi">Calculate BMI</string>
+    <string name="your_bmi">Your BMI: --</string>
+    <string name="underweight_18_5_normal_18_5_24_9_overweight_25_29_9_obese_30"><![CDATA[Underweight: < 18.5 • Normal: 18.5 - 24.9 • Overweight: 25 - 29.9 • Obese: 30+]]></string>
+    <string name="please_enter_weight_and_height">Please enter weight and height</string>
+    <string name="your_bmi_format">Your BMI: %1$s</string>
+    <string name="_1f_format">%.1f</string>
+    <string name="underweight">Underweight</string>
+    <string name="normal">Normal</string>
+    <string name="overweight">Overweight</string>
+    <string name="obese">Obese</string>
 </resources>
