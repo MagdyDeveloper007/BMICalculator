@@ -6,86 +6,63 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import developer007.magdy.bmicalculator.databinding.ActivityMainBinding
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupListeners()
+    }
+
+    // Single responsibility: only setup listeners here
+    private fun setupListeners() {
         binding.btnCalculate.setOnClickListener {
-
-            val weightStr = binding.etWeight.text.toString().trim()
-            val heightStr = binding.etHeight.text.toString().trim()
-
-            // Validation
-            if (weightStr.isEmpty() || heightStr.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    getString(R.string.please_enter_weight_and_height), Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
-
-            val weight = weightStr.toDoubleOrNull()
-            val heightCm = heightStr.toDoubleOrNull()
-
-            if (weight == null || heightCm == null || weight <= 0 || heightCm <= 0) {
-                Toast.makeText(this, "Please enter valid numbers", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            // Formula: BMI = weight (kg) / (height (m) * height (m))
-            val heightM = heightCm / 100
-            val bmi = weight / (heightM * heightM)
-
-            // Format to 1 decimal: e.g. 22.9
-            val bmiFormatted = String.format(getString(R.string._1f_format), bmi)
-            binding.tvResult.text = getString(R.string.your_bmi_format, bmiFormatted)
-
-            when {
-                bmi < 18.5 -> {
-                    binding.tvCategory.text = getString(R.string.underweight)
-                    binding.tvCategory.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            android.R.color.holo_blue_dark
-                        )
-                    )
-                }
-
-                bmi < 25 -> {
-                    binding.tvCategory.text = getString(R.string.normal)
-                    binding.tvCategory.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            android.R.color.holo_green_dark
-                        )
-                    )
-                }
-
-                bmi < 30 -> {
-                    binding.tvCategory.text = getString(R.string.overweight)
-                    binding.tvCategory.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            android.R.color.holo_orange_dark
-                        )
-                    )
-                }
-
-                else -> {
-                    binding.tvCategory.text = getString(R.string.obese)
-                    binding.tvCategory.setTextColor(
-                        ContextCompat.getColor(
-                            this,
-                            android.R.color.holo_red_dark
-                        )
-                    )
-                }
-            }
+            onCalculateClicked()
         }
+    }
+
+    private fun onCalculateClicked() {
+        val weight = parseInput(binding.etWeight.text.toString())
+        val heightCm = parseInput(binding.etHeight.text.toString())
+
+        if (weight == null || heightCm == null) {
+            showToast(R.string.please_enter_valid_numbers)
+            return
+        }
+
+        if (weight <= 0 || heightCm <= 0) {
+            showToast(R.string.please_enter_valid_numbers)
+            return
+        }
+
+        val bmi = BmiCalculator.calculate(weight, heightCm)
+        showResult(bmi)
+    }
+
+    private fun parseInput(input: String): Double? {
+        return input.trim().toDoubleOrNull()
+    }
+
+    private fun showResult(bmi: Double) {
+        // Locale.US fixes Arabic locale comma issue: 22,9 -> 22.9
+        val bmiFormatted = String.format(Locale.US, "%.1f", bmi)
+        binding.tvResult.text = getString(R.string.your_bmi_format, bmiFormatted)
+
+        val category = BmiCategory.fromBmi(bmi)
+        binding.tvCategory.text = getString(category.labelRes)
+        binding.tvCategory.setTextColor(
+            ContextCompat.getColor(this, category.colorRes)
+        )
+    }
+
+    private fun showToast(messageRes: Int) {
+        Toast.makeText(this, getString(messageRes), Toast.LENGTH_SHORT).show()
     }
 }
