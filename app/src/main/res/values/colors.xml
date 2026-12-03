@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary">#0E7C7B</color>
+    <color name="primary_dark">#005959</color>
+    <color name="background_light">#FFFFFF</color>
+    <color name="surface_light">#F2F5F5</color>
+    <color name="text_primary_light">#111111</color>
+    <color name="text_secondary_light">#666666</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="category_underweight">#0288D1</color>
+    <color name="category_normal">#2E7D32</color>
+    <color name="category_overweight">#EF6C00</color>
+    <color name="category_obese">#D32F2F</color>
 </resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#2EC4C2</color>
+    <color name="primary_dark">#01D5D3</color>
+    <color name="background_light">#121212</color>
+    <color name="surface_light">#1E1E1E</color>
+    <color name="text_primary_light">#FFFFFF</color>
+    <color name="text_secondary_light">#B0B0B0</color>
+    <color name="text_on_primary">#000000</color>
+    <color name="category_underweight">#4FC3F7</color>
+    <color name="category_normal">#81C784</color>
+    <color name="category_overweight">#FFB74D</color>
+    <color name="category_obese">#E57373</color>
+</resources>
